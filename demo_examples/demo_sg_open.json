@@ -1,0 +1,135 @@
+{
+  "file_name": "demo_sg_open.tf",
+  "iac_type": "terraform",
+  "expected_policy_ids": [
+    "CKV_AWS_24",
+    "CKV_AWS_25",
+    "CKV_AWS_260"
+  ],
+  "expected_present_before": [
+    "CKV_AWS_24"
+  ],
+  "expected_missing_before": [
+    "CKV_AWS_25",
+    "CKV_AWS_260"
+  ],
+  "expected_resolved_policy_ids": [
+    "CKV_AWS_24",
+    "CKV_AWS_25",
+    "CKV_AWS_260"
+  ],
+  "expected_unresolved_policy_ids": [],
+  "original_file": "resource \"aws_security_group\" \"open\" {\n  name = \"iac-secfix-open\"\n\n  ingress {\n    from_port   = 22\n    to_port     = 22\n    protocol    = \"tcp\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n}\n",
+  "fixed_file": "resource \"aws_security_group\" \"open\" {\n  name = \"iac-secfix-open\"\n\n  description = \"Production application traffic\"\n\n  ingress {\n    from_port   = 22\n    to_port     = 22\n    protocol    = \"tcp\"\n    cidr_blocks = [\"10.0.0.0/16\"]\n  }\n}",
+  "pre_summary": {
+    "failed": 3,
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "MEDIUM": 3
+  },
+  "post_summary": {
+    "failed": 2,
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "MEDIUM": 2
+  },
+  "pre_rule_ids": [
+    "CKV2_AWS_5",
+    "CKV_AWS_23",
+    "CKV_AWS_24"
+  ],
+  "post_rule_ids": [
+    "CKV2_AWS_5",
+    "CKV_AWS_23"
+  ],
+  "actual_verdict": "rejected",
+  "demo_gate_status": "rejected",
+  "demo_outcome": "rejected",
+  "verdict": "rejected",
+  "latency_s": 51.86773505600286,
+  "decision": {
+    "action": "rejected",
+    "reason": "parse failure, unresolved targeted findings, or over-broad diff",
+    "patch": {
+      "patch": "description = \"Production application traffic\"\n\ncidr_blocks = [\"10.0.0.0/16\"]",
+      "fixed_file": "resource \"aws_security_group\" \"open\" {\n  name = \"iac-secfix-open\"\n\n  description = \"Production application traffic\"\n\n  ingress {\n    from_port   = 22\n    to_port     = 22\n    protocol    = \"tcp\"\n    cidr_blocks = [\"10.0.0.0/16\"]\n  }\n}",
+      "resolved_policy_ids": [
+        "CKV_AWS_24",
+        "CKV_AWS_23"
+      ],
+      "explanation": "Added description to security group and changed cidr_blocks from 0.0.0.0/0 to 10.0.0.0/16 for port 22.",
+      "verification_commands": [
+        "checkov -f fixed_file -r CKV_AWS_24 -r CKV_AWS_23"
+      ],
+      "risk_notes": [
+        "CKV2_AWS_5 remains unresolved due to missing attachment"
+      ],
+      "requires_human_approval": true
+    },
+    "validation": {
+      "parse_ok": true,
+      "targeted_resolved": [
+        "CKV_AWS_24"
+      ],
+      "targeted_unresolved": [
+        "CKV2_AWS_5",
+        "CKV_AWS_23"
+      ],
+      "new_findings": [],
+      "new_critical_high_count": 0,
+      "changed_lines_ratio": 0.12,
+      "pre_summary": {
+        "failed": 3,
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 3
+      },
+      "post_summary": {
+        "failed": 2,
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 2,
+        "LOW": 0,
+        "INFO": 0
+      },
+      "verdict": "retry",
+      "retry_reason": "parse failure, unresolved targeted findings, or over-broad diff"
+    },
+    "compliance": null,
+    "n_retries": 1
+  },
+  "validation": {
+    "parse_ok": true,
+    "targeted_resolved": [
+      "CKV_AWS_24"
+    ],
+    "targeted_unresolved": [
+      "CKV2_AWS_5",
+      "CKV_AWS_23"
+    ],
+    "new_findings": [],
+    "new_critical_high_count": 0,
+    "changed_lines_ratio": 0.12,
+    "pre_summary": {
+      "failed": 3,
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 3
+    },
+    "post_summary": {
+      "failed": 2,
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 2,
+      "LOW": 0,
+      "INFO": 0
+    },
+    "verdict": "retry",
+    "retry_reason": "parse failure, unresolved targeted findings, or over-broad diff"
+  },
+  "paths": {
+    "original": "demo/original/demo_sg_open.tf",
+    "fixed": "demo/fixed/demo_sg_open.tf",
+    "precomputed": "demo/precomputed/demo_sg_open.json"
+  }
+}

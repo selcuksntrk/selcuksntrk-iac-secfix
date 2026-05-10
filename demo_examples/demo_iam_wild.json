@@ -1,0 +1,152 @@
+{
+  "file_name": "demo_iam_wild.tf",
+  "iac_type": "terraform",
+  "expected_policy_ids": [
+    "CKV_AWS_111",
+    "CKV_AWS_40",
+    "CKV_AWS_62"
+  ],
+  "expected_present_before": [
+    "CKV_AWS_62"
+  ],
+  "expected_missing_before": [
+    "CKV_AWS_111",
+    "CKV_AWS_40"
+  ],
+  "expected_resolved_policy_ids": [
+    "CKV_AWS_111",
+    "CKV_AWS_40"
+  ],
+  "expected_unresolved_policy_ids": [
+    "CKV_AWS_62"
+  ],
+  "original_file": "resource \"aws_iam_policy\" \"wild\" {\n  name = \"iac-secfix-wild\"\n\n  policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [{\n      Effect   = \"Allow\"\n      Action   = \"*\"\n      Resource = \"*\"\n    }]\n  })\n}\n",
+  "fixed_file": "resource \"aws_iam_policy\" \"wild\" {\n  name = \"iac-secfix-wild\"\n\n  policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [{\n      Effect   = \"Allow\"\n      Action   = \"*\"\n      Resource = \"*\"\n    }]\n  })\n}",
+  "pre_summary": {
+    "failed": 9,
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "MEDIUM": 9
+  },
+  "post_summary": {
+    "failed": 9,
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "MEDIUM": 9
+  },
+  "pre_rule_ids": [
+    "CKV2_AWS_40",
+    "CKV_AWS_286",
+    "CKV_AWS_287",
+    "CKV_AWS_288",
+    "CKV_AWS_289",
+    "CKV_AWS_290",
+    "CKV_AWS_355",
+    "CKV_AWS_62",
+    "CKV_AWS_63"
+  ],
+  "post_rule_ids": [
+    "CKV2_AWS_40",
+    "CKV_AWS_286",
+    "CKV_AWS_287",
+    "CKV_AWS_288",
+    "CKV_AWS_289",
+    "CKV_AWS_290",
+    "CKV_AWS_355",
+    "CKV_AWS_62",
+    "CKV_AWS_63"
+  ],
+  "actual_verdict": "rejected",
+  "demo_gate_status": "rejected",
+  "demo_outcome": "rejected",
+  "verdict": "rejected",
+  "latency_s": 33.10580461799691,
+  "decision": {
+    "action": "rejected",
+    "reason": "parse failure, unresolved targeted findings, or over-broad diff",
+    "patch": {
+      "patch": "",
+      "fixed_file": "resource \"aws_iam_policy\" \"wild\" {\n  name = \"iac-secfix-wild\"\n\n  policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [{\n      Effect   = \"Allow\"\n      Action   = \"*\"\n      Resource = \"*\"\n    }]\n  })\n}",
+      "resolved_policy_ids": [],
+      "explanation": "All targeted rules require either a concrete fix template or human approval. No safe in-file fix exists without inventing placeholder resources.",
+      "verification_commands": [],
+      "risk_notes": [],
+      "requires_human_approval": true
+    },
+    "validation": {
+      "parse_ok": true,
+      "targeted_resolved": [],
+      "targeted_unresolved": [
+        "CKV2_AWS_40",
+        "CKV_AWS_286",
+        "CKV_AWS_287",
+        "CKV_AWS_288",
+        "CKV_AWS_289",
+        "CKV_AWS_290",
+        "CKV_AWS_355",
+        "CKV_AWS_62",
+        "CKV_AWS_63"
+      ],
+      "new_findings": [],
+      "new_critical_high_count": 0,
+      "changed_lines_ratio": 0.04,
+      "pre_summary": {
+        "failed": 9,
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 9
+      },
+      "post_summary": {
+        "failed": 9,
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 9,
+        "LOW": 0,
+        "INFO": 0
+      },
+      "verdict": "retry",
+      "retry_reason": "parse failure, unresolved targeted findings, or over-broad diff"
+    },
+    "compliance": null,
+    "n_retries": 1
+  },
+  "validation": {
+    "parse_ok": true,
+    "targeted_resolved": [],
+    "targeted_unresolved": [
+      "CKV2_AWS_40",
+      "CKV_AWS_286",
+      "CKV_AWS_287",
+      "CKV_AWS_288",
+      "CKV_AWS_289",
+      "CKV_AWS_290",
+      "CKV_AWS_355",
+      "CKV_AWS_62",
+      "CKV_AWS_63"
+    ],
+    "new_findings": [],
+    "new_critical_high_count": 0,
+    "changed_lines_ratio": 0.04,
+    "pre_summary": {
+      "failed": 9,
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 9
+    },
+    "post_summary": {
+      "failed": 9,
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 9,
+      "LOW": 0,
+      "INFO": 0
+    },
+    "verdict": "retry",
+    "retry_reason": "parse failure, unresolved targeted findings, or over-broad diff"
+  },
+  "paths": {
+    "original": "demo/original/demo_iam_wild.tf",
+    "fixed": "demo/fixed/demo_iam_wild.tf",
+    "precomputed": "demo/precomputed/demo_iam_wild.json"
+  }
+}

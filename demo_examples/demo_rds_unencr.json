@@ -1,0 +1,150 @@
+{
+  "file_name": "demo_rds_unencr.tf",
+  "iac_type": "terraform",
+  "expected_policy_ids": [
+    "CKV_AWS_118",
+    "CKV_AWS_16",
+    "CKV_AWS_17"
+  ],
+  "expected_present_before": [
+    "CKV_AWS_118",
+    "CKV_AWS_16",
+    "CKV_AWS_17"
+  ],
+  "expected_missing_before": [],
+  "expected_resolved_policy_ids": [],
+  "expected_unresolved_policy_ids": [
+    "CKV_AWS_118",
+    "CKV_AWS_16",
+    "CKV_AWS_17"
+  ],
+  "original_file": "resource \"aws_db_instance\" \"db\" {\n  identifier           = \"iac-secfix-db\"\n  allocated_storage    = 20\n  engine               = \"mysql\"\n  instance_class       = \"db.t3.micro\"\n  username             = \"admin\"\n  password             = \"Password123456!\"\n  publicly_accessible  = true\n  storage_encrypted    = false\n  skip_final_snapshot  = true\n}\n",
+  "fixed_file": "resource \"aws_db_instance\" \"db\" {\n  identifier           = \"iac-secfix-db\"\n  allocated_storage    = 20\n  engine               = \"mysql\"\n  instance_class       = \"db.t3.micro\"\n  username             = \"admin\"\n  password             = \"Password123456!\"\n  publicly_accessible  = true\n  storage_encrypted    = false\n  skip_final_snapshot  = true\n}",
+  "pre_summary": {
+    "failed": 9,
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "MEDIUM": 9
+  },
+  "post_summary": {
+    "failed": 9,
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "MEDIUM": 9
+  },
+  "pre_rule_ids": [
+    "CKV2_AWS_60",
+    "CKV_AWS_118",
+    "CKV_AWS_129",
+    "CKV_AWS_157",
+    "CKV_AWS_16",
+    "CKV_AWS_161",
+    "CKV_AWS_17",
+    "CKV_AWS_226",
+    "CKV_AWS_293"
+  ],
+  "post_rule_ids": [
+    "CKV2_AWS_60",
+    "CKV_AWS_118",
+    "CKV_AWS_129",
+    "CKV_AWS_157",
+    "CKV_AWS_16",
+    "CKV_AWS_161",
+    "CKV_AWS_17",
+    "CKV_AWS_226",
+    "CKV_AWS_293"
+  ],
+  "actual_verdict": "rejected",
+  "demo_gate_status": "rejected",
+  "demo_outcome": "rejected",
+  "verdict": "rejected",
+  "latency_s": 40.018114939011866,
+  "decision": {
+    "action": "rejected",
+    "reason": "parse failure, unresolved targeted findings, or over-broad diff",
+    "patch": {
+      "patch": "",
+      "fixed_file": "resource \"aws_db_instance\" \"db\" {\n  identifier           = \"iac-secfix-db\"\n  allocated_storage    = 20\n  engine               = \"mysql\"\n  instance_class       = \"db.t3.micro\"\n  username             = \"admin\"\n  password             = \"Password123456!\"\n  publicly_accessible  = true\n  storage_encrypted    = false\n  skip_final_snapshot  = true\n}",
+      "resolved_policy_ids": [],
+      "explanation": "No fix templates were applicable to the original file without inventing placeholder resources. All rules require_human_approval=true.",
+      "verification_commands": [],
+      "risk_notes": [],
+      "requires_human_approval": true
+    },
+    "validation": {
+      "parse_ok": true,
+      "targeted_resolved": [],
+      "targeted_unresolved": [
+        "CKV2_AWS_60",
+        "CKV_AWS_118",
+        "CKV_AWS_129",
+        "CKV_AWS_157",
+        "CKV_AWS_16",
+        "CKV_AWS_161",
+        "CKV_AWS_17",
+        "CKV_AWS_226",
+        "CKV_AWS_293"
+      ],
+      "new_findings": [],
+      "new_critical_high_count": 0,
+      "changed_lines_ratio": 0.04,
+      "pre_summary": {
+        "failed": 9,
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 9
+      },
+      "post_summary": {
+        "failed": 9,
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 9,
+        "LOW": 0,
+        "INFO": 0
+      },
+      "verdict": "retry",
+      "retry_reason": "parse failure, unresolved targeted findings, or over-broad diff"
+    },
+    "compliance": null,
+    "n_retries": 1
+  },
+  "validation": {
+    "parse_ok": true,
+    "targeted_resolved": [],
+    "targeted_unresolved": [
+      "CKV2_AWS_60",
+      "CKV_AWS_118",
+      "CKV_AWS_129",
+      "CKV_AWS_157",
+      "CKV_AWS_16",
+      "CKV_AWS_161",
+      "CKV_AWS_17",
+      "CKV_AWS_226",
+      "CKV_AWS_293"
+    ],
+    "new_findings": [],
+    "new_critical_high_count": 0,
+    "changed_lines_ratio": 0.04,
+    "pre_summary": {
+      "failed": 9,
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 9
+    },
+    "post_summary": {
+      "failed": 9,
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 9,
+      "LOW": 0,
+      "INFO": 0
+    },
+    "verdict": "retry",
+    "retry_reason": "parse failure, unresolved targeted findings, or over-broad diff"
+  },
+  "paths": {
+    "original": "demo/original/demo_rds_unencr.tf",
+    "fixed": "demo/fixed/demo_rds_unencr.tf",
+    "precomputed": "demo/precomputed/demo_rds_unencr.json"
+  }
+}

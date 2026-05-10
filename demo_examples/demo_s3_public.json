@@ -1,0 +1,154 @@
+{
+  "file_name": "demo_s3_public.tf",
+  "iac_type": "terraform",
+  "expected_policy_ids": [
+    "CKV_AWS_144",
+    "CKV_AWS_18",
+    "CKV_AWS_19",
+    "CKV_AWS_21",
+    "CKV_AWS_53"
+  ],
+  "expected_present_before": [
+    "CKV_AWS_144",
+    "CKV_AWS_18",
+    "CKV_AWS_21"
+  ],
+  "expected_missing_before": [
+    "CKV_AWS_19",
+    "CKV_AWS_53"
+  ],
+  "expected_resolved_policy_ids": [
+    "CKV_AWS_19",
+    "CKV_AWS_53"
+  ],
+  "expected_unresolved_policy_ids": [
+    "CKV_AWS_144",
+    "CKV_AWS_18",
+    "CKV_AWS_21"
+  ],
+  "original_file": "resource \"aws_s3_bucket\" \"data\" {\n  bucket = \"iac-secfix-public-demo\"\n  acl    = \"public-read\"\n}\n",
+  "fixed_file": "resource \"aws_s3_bucket\" \"data\" {\n  bucket = \"iac-secfix-public-demo\"\n  acl    = \"public-read\"\n}",
+  "pre_summary": {
+    "failed": 8,
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "MEDIUM": 8
+  },
+  "post_summary": {
+    "failed": 8,
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "MEDIUM": 8
+  },
+  "pre_rule_ids": [
+    "CKV2_AWS_6",
+    "CKV2_AWS_61",
+    "CKV2_AWS_62",
+    "CKV_AWS_144",
+    "CKV_AWS_145",
+    "CKV_AWS_18",
+    "CKV_AWS_20",
+    "CKV_AWS_21"
+  ],
+  "post_rule_ids": [
+    "CKV2_AWS_6",
+    "CKV2_AWS_61",
+    "CKV2_AWS_62",
+    "CKV_AWS_144",
+    "CKV_AWS_145",
+    "CKV_AWS_18",
+    "CKV_AWS_20",
+    "CKV_AWS_21"
+  ],
+  "actual_verdict": "rejected",
+  "demo_gate_status": "rejected",
+  "demo_outcome": "rejected",
+  "verdict": "rejected",
+  "latency_s": 27.028045281986124,
+  "decision": {
+    "action": "rejected",
+    "reason": "parse failure, unresolved targeted findings, or over-broad diff",
+    "patch": {
+      "patch": "",
+      "fixed_file": "resource \"aws_s3_bucket\" \"data\" {\n  bucket = \"iac-secfix-public-demo\"\n  acl    = \"public-read\"\n}",
+      "resolved_policy_ids": [],
+      "explanation": "No fix templates were applicable to the original file without inventing placeholder resources. All targeted rules require external dependencies (IAM roles, KMS keys, logging buckets, replication destinations) that do not exist in the file. Setting requires_human_approval=true.",
+      "verification_commands": [],
+      "risk_notes": [],
+      "requires_human_approval": true
+    },
+    "validation": {
+      "parse_ok": true,
+      "targeted_resolved": [],
+      "targeted_unresolved": [
+        "CKV2_AWS_6",
+        "CKV2_AWS_61",
+        "CKV2_AWS_62",
+        "CKV_AWS_144",
+        "CKV_AWS_145",
+        "CKV_AWS_18",
+        "CKV_AWS_20",
+        "CKV_AWS_21"
+      ],
+      "new_findings": [],
+      "new_critical_high_count": 0,
+      "changed_lines_ratio": 0.04,
+      "pre_summary": {
+        "failed": 8,
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 8
+      },
+      "post_summary": {
+        "failed": 8,
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 8,
+        "LOW": 0,
+        "INFO": 0
+      },
+      "verdict": "retry",
+      "retry_reason": "parse failure, unresolved targeted findings, or over-broad diff"
+    },
+    "compliance": null,
+    "n_retries": 1
+  },
+  "validation": {
+    "parse_ok": true,
+    "targeted_resolved": [],
+    "targeted_unresolved": [
+      "CKV2_AWS_6",
+      "CKV2_AWS_61",
+      "CKV2_AWS_62",
+      "CKV_AWS_144",
+      "CKV_AWS_145",
+      "CKV_AWS_18",
+      "CKV_AWS_20",
+      "CKV_AWS_21"
+    ],
+    "new_findings": [],
+    "new_critical_high_count": 0,
+    "changed_lines_ratio": 0.04,
+    "pre_summary": {
+      "failed": 8,
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 8
+    },
+    "post_summary": {
+      "failed": 8,
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 8,
+      "LOW": 0,
+      "INFO": 0
+    },
+    "verdict": "retry",
+    "retry_reason": "parse failure, unresolved targeted findings, or over-broad diff"
+  },
+  "paths": {
+    "original": "demo/original/demo_s3_public.tf",
+    "fixed": "demo/fixed/demo_s3_public.tf",
+    "precomputed": "demo/precomputed/demo_s3_public.json"
+  }
+}
